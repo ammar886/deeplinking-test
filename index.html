@@ -1,0 +1,18 @@
+<body>
+  <p>Redirecting... If not, <a id="openApp" href="#">tap here</a></p>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const target = params.get("to");
+    const openApp = document.getElementById("openApp");
+
+    if (target && /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(target)) {
+      // Try auto first
+      setTimeout(() => { window.location.href = target; }, 300);
+
+      // Add manual fallback
+      openApp.addEventListener("click", () => {
+        window.location.href = target;
+      });
+    }
+  </script>
+</body>
